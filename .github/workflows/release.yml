@@ -75,8 +75,13 @@ jobs:
 
       - name: Build release APK
         working-directory: packages/happy-android
+        env:
+          # runner 预装的是 NDK 27.3，但项目要 28.2；显式指向我们装的那个，
+          # 否则 build.gradle 里 ANDROID_NDK_HOME 覆盖逻辑会拿错版本 → "NDK is not installed"。
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/28.2.13676358
         run: |
           chmod +x gradlew
+          test -d "$ANDROID_NDK_HOME" || { echo "NDK 路径不存在: $ANDROID_NDK_HOME"; ls "$ANDROID_HOME/ndk" || true; exit 1; }
           ./gradlew :app:assembleRelease \
             -x lintRelease \
             --no-configuration-cache \

@@ -6,9 +6,12 @@ on:
 permissions:
   contents: read
 
+
 env:
   HAPPY_RELEASE_WITHOUT_CALL_AGENT: "1"
   ABIS: "arm64-v8a"
+  HAPPY_VERSION_CODE: "999999"
+
 
 jobs:
   build:
